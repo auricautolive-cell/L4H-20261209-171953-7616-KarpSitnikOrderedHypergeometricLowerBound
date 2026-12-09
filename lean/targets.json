@@ -24,6 +24,30 @@
           "value": "下界对成对参数的依赖只通过乘积 $\\prod_{i=1}^{q}(a_i/b_i)$。该猜想问的是，当自变量 $-x\\in(0,1)$ 时，同一个估计能否推广到指数 $0<\\sigma<1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoints q=0, σ=0, σ=1, x=−1 and x=0 are excluded, as are nonpositive or equal paired parameters. At x=0 the two expressions equal one.",
+        "correspondence": {
+          "conclusion": "The reciprocal of the σ power of 1+x∏ aᵢ/bᵢ is strictly smaller than the generalized hypergeometric series evaluated at −x.",
+          "correspondence": "Fin q preserves the finite index set and its pairings, ascPochhammer evaluates the rising factors, tsum sums the coefficients, and Real.rpow gives the positive-base power in (23).",
+          "definitions": "The leading upper parameter is σ, followed by the list a. The list b comprises the lower parameters. Use the rising factorial, natural factorial and real series of (1).",
+          "hypotheses": "Every positive integer q and every real pair of lists with 0<aᵢ<bᵢ for each pair are allowed. The real variables satisfy 0<σ<1 and −1<x<0.",
+          "reviewer": "site-review-XU9vOPpURk877vIaDxuijHG8Q12v1e2GXnIJHARthqU",
+          "scope": "The target represents the unnumbered ordered-parameter conjecture in §2. Section 5 Conjecture 1 relaxes the ordering and exponent conditions. Section 5 Conjecture 2 asks for an upper bound.",
+          "source_statement": "arXiv:math/0703084v2, §2, p. 7, unnumbered conjecture immediately after the proof of Theorem 3, extending (23) on p. 6. The defining series is (1) on p. 1."
+        },
+        "dependencies": "The frozen file imports Mathlib. It uses finite products, ascending Pochhammer polynomials, natural factorials, the real infinite sum and Real.rpow.",
+        "domains": "The Lean index type is Fin q with q a positive natural number. The lists and σ and x are real, and the series argument −x is strictly between zero and one.",
+        "evidence": {
+          "audit_sha256": "b32550635bd044f46c755dc4066735826c7044d8890aede00723b131aa8aa2b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "49c7c31cbdde50e5ed90826630456ebcf6de7a0cd88b4e76b3ef3e7edc082e80"
+        },
+        "nonvacuity": "The antecedents hold for q=1, a₁=1, b₁=2 and σ=1/2, x=−1/2. Constant lists with these entries also work at each positive q.",
+        "preparer": "site-publication-80afd33f55d52078ced74b504f493e5c60f3ede7",
+        "reviewer": "site-review-XU9vOPpURk877vIaDxuijHG8Q12v1e2GXnIJHARthqU",
+        "source_sha256": "3f67a29007d6332e1bd764022b48c9839675c4b60bd656b73c1c5988e6a3f683",
+        "target_digest": "5eda1040c4dfe2d4ac68f853d0084eb8bed2115391d6ccdc6d836784d8e7b44a"
+      },
       "source": {
         "authors": [
           "D. Karp",
@@ -35,7 +59,7 @@
         "revision": "80afd33f55d52078ced74b504f493e5c60f3ede7",
         "sha256": "3f67a29007d6332e1bd764022b48c9839675c4b60bd656b73c1c5988e6a3f683"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5eda1040c4dfe2d4ac68f853d0084eb8bed2115391d6ccdc6d836784d8e7b44a"
     }
   }
