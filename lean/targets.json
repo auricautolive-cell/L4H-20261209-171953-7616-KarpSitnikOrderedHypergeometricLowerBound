@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171953-7616-KarpSitnikOrderedHypergeometricLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q$ be any positive integer, and let the real parameters $a_i,b_i$ satisfy $0<a_i<b_i$ for each $i=1,\\ldots,q$. For all real $\\sigma,x$ with $0<\\sigma<1$ and $-1<x<0$, does the strict lower bound (23) hold?\n\n$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^{q}\\frac{a_i}{b_i}\\right)^\\sigma}\n< {}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;b_1,\\ldots,b_q;-x).\n$$",
+          "title": "Karp–Sitnik Lower-Bound Conjecture for a Positive Hypergeometric Argument",
+          "value": "The bound depends on the paired parameters only through the product $\\prod_{i=1}^{q}(a_i/b_i)$. The conjecture asks whether the same estimate extends to exponents $0<\\sigma<1$ for arguments $-x\\in(0,1)$."
+        },
+        "zh": {
+          "statement": "任取正整数 $q$，并对每个 $i=1,\\ldots,q$ 取满足 $0<a_i<b_i$ 的实参数 $a_i,b_i$。对任意满足 $0<\\sigma<1$ 与 $-1<x<0$ 的实数 $\\sigma,x$，式 (23) 的严格下界是否成立？\n\n$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^{q}\\frac{a_i}{b_i}\\right)^\\sigma}\n< {}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;b_1,\\ldots,b_q;-x).\n$$",
+          "title": "Karp–Sitnik 关于正自变量的超几何函数下界猜想",
+          "value": "下界对成对参数的依赖只通过乘积 $\\prod_{i=1}^{q}(a_i/b_i)$。该猜想问的是，当自变量 $-x\\in(0,1)$ 时，同一个估计能否推广到指数 $0<\\sigma<1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. Karp",
+          "S. M. Sitnik"
+        ],
+        "locator": "§2, p. 7, unnumbered conjecture in the paragraph immediately after the proof of Theorem 3. The strict lower bound is equation (23) on p. 6. The defining series is equation (1) on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Karp and Sitnik prove (23) on the conjecture’s argument interval for σ ≥ 1 in Theorem 3 and credit Luke [22] for (23) when x > 0. Their discussion of Carlson [10] in §3, equation (27) and the following paragraph, gives the conjectured lower bound for q = 1 when b > max(a, σ).",
+        "revision": "80afd33f55d52078ced74b504f493e5c60f3ede7",
+        "sha256": "3f67a29007d6332e1bd764022b48c9839675c4b60bd656b73c1c5988e6a3f683"
+      },
+      "state": "preparing",
+      "target_digest": "5eda1040c4dfe2d4ac68f853d0084eb8bed2115391d6ccdc6d836784d8e7b44a"
+    }
+  }
 }
