@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be any positive integer, and let the real parameters $a_i,b_i$ satisfy $0<a_i<b_i$ for each $i=1,\\ldots,q$.",
+      "id": "parameter-order",
+      "lean_fragment": "∀ (q : ℕ) (a b : Fin q → ℝ) (σ x : ℝ),\n    0 < q →\n    (∀ i, 0 < a i ∧ a i < b i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all real $\\sigma,x$ with $0<\\sigma<1$ and $-1<x<0$, does the strict lower bound (23) hold?",
+      "id": "exponent-and-argument",
+      "lean_fragment": "0 < σ → σ < 1 → -1 < x → x < 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $(t)_n=\\prod_{j=0}^{n-1}(t+j)$ for the rising factorial, with $(t)_0=1$.",
+      "id": "rising-factorial",
+      "lean_fragment": "(ascPochhammer ℝ n).eval (a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generalized hypergeometric function in (23) is given on $|z|<1$ by the convergent series\n\n$$\n{}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;b_1,\\ldots,b_q;z)\n=\n\\sum_{n=0}^{\\infty}\n\\frac{(\\sigma)_n\\prod_{i=1}^{q}(a_i)_n}\n     {n!\\prod_{i=1}^{q}(b_i)_n}\\,z^n.\n$$\n\nHere $z=-x\\in(0,1)$. The base of the real power on the left of (23) is positive.",
+      "id": "hypergeometric-series",
+      "lean_fragment": "∑' n : ℕ,\n    ((ascPochhammer ℝ n).eval σ * (∏ i, (ascPochhammer ℝ n).eval (a i))) /\n      ((∏ i, (ascPochhammer ℝ n).eval (b i)) * (n.factorial : ℝ)) * z ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^{q}\\frac{a_i}{b_i}\\right)^\\sigma}\n< {}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;b_1,\\ldots,b_q;-x).\n$$",
+      "id": "strict-lower-bound",
+      "lean_fragment": "1 / Real.rpow (1 + x * (∏ i, a i / b i)) σ <\n      karpSitnikHypergeometric σ a b (-x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80afd33f55d52078ced74b504f493e5c60f3ede7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the entire ordered-parameter conjecture as a strict comparison between a real power and the real series of (1) for every allowed input.",
+      "credit": "D. Karp and S. M. Sitnik pose this extension after Theorem 3. They credit Y. L. Luke for (23) at positive x and discuss B. C. Carlson’s partial result for q=1 in §3.",
+      "motivation": "The simple lower estimate in (23) depends on the paired parameters through their product of ratios. The conjecture extends that estimate to fractional exponents at positive hypergeometric arguments.",
+      "statement": "Let $q$ be any positive integer, and let the real parameters $a_i,b_i$ satisfy $0<a_i<b_i$ for each $i=1,\\ldots,q$. For all real $\\sigma,x$ with $0<\\sigma<1$ and $-1<x<0$, does the strict lower bound (23) hold?\n\n$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^{q}\\frac{a_i}{b_i}\\right)^\\sigma}\n< {}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;b_1,\\ldots,b_q;-x).\n$$",
+      "title": "Karp–Sitnik Lower-Bound Conjecture for a Positive Hypergeometric Argument"
+    },
+    "zh": {
+      "contribution": "Lean 用实数幂和式 (1) 的收敛实级数表达严格下界，并对所有满足逐项参数顺序和区间条件的输入量化。",
+      "credit": "D. Karp 和 S. M. Sitnik 在定理 3 证明之后提出该推广。他们将正 x 的式 (23) 归于 Y. L. Luke，并在第 3 节讨论 B. C. Carlson 对 q=1 且 b>max(a,σ) 的部分结果。",
+      "motivation": "式 (23) 的下界只通过各对参数的比值之积依赖参数。本猜想考察这个估计能否延伸到正超几何自变量和小于 1 的正指数。",
+      "statement": "任取正整数 $q$，并对每个 $i=1,\\ldots,q$ 取满足 $0<a_i<b_i$ 的实参数 $a_i,b_i$。对任意满足 $0<\\sigma<1$ 与 $-1<x<0$ 的实数 $\\sigma,x$，式 (23) 的严格下界是否成立？\n\n$$\n\\frac{1}{\\left(1+x\\prod_{i=1}^{q}\\frac{a_i}{b_i}\\right)^\\sigma}\n< {}_{q+1}F_q(\\sigma,a_1,\\ldots,a_q;b_1,\\ldots,b_q;-x).\n$$",
+      "title": "Karp–Sitnik 关于正自变量的超几何函数下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171953-7616-KarpSitnikOrderedHypergeometricLowerBound",
+  "review_scope": {
+    "boundary_cases": "The endpoints q=0, σ=0, σ=1, x=−1 and x=0 are excluded, as are nonpositive or equal paired parameters. At x=0 the two expressions equal one.",
+    "correspondence": {
+      "conclusion": "The reciprocal of the σ power of 1+x∏ aᵢ/bᵢ is strictly smaller than the generalized hypergeometric series evaluated at −x.",
+      "correspondence": "Fin q preserves the finite index set and its pairings, ascPochhammer evaluates the rising factors, tsum sums the coefficients, and Real.rpow gives the positive-base power in (23).",
+      "definitions": "The leading upper parameter is σ, followed by the list a. The list b comprises the lower parameters. Use the rising factorial, natural factorial and real series of (1).",
+      "hypotheses": "Every positive integer q and every real pair of lists with 0<aᵢ<bᵢ for each pair are allowed. The real variables satisfy 0<σ<1 and −1<x<0.",
+      "reviewer": "site-review-XU9vOPpURk877vIaDxuijHG8Q12v1e2GXnIJHARthqU",
+      "scope": "The target represents the unnumbered ordered-parameter conjecture in §2. Section 5 Conjecture 1 relaxes the ordering and exponent conditions. Section 5 Conjecture 2 asks for an upper bound.",
+      "source_statement": "arXiv:math/0703084v2, §2, p. 7, unnumbered conjecture immediately after the proof of Theorem 3, extending (23) on p. 6. The defining series is (1) on p. 1."
+    },
+    "dependencies": "The frozen file imports Mathlib. It uses finite products, ascending Pochhammer polynomials, natural factorials, the real infinite sum and Real.rpow.",
+    "domains": "The Lean index type is Fin q with q a positive natural number. The lists and σ and x are real, and the series argument −x is strictly between zero and one.",
+    "nonvacuity": "The antecedents hold for q=1, a₁=1, b₁=2 and σ=1/2, x=−1/2. Constant lists with these entries also work at each positive q.",
+    "preparer": "site-publication-80afd33f55d52078ced74b504f493e5c60f3ede7",
+    "reviewer": "site-review-XU9vOPpURk877vIaDxuijHG8Q12v1e2GXnIJHARthqU",
+    "source_sha256": "3f67a29007d6332e1bd764022b48c9839675c4b60bd656b73c1c5988e6a3f683",
+    "target_digest": "5eda1040c4dfe2d4ac68f853d0084eb8bed2115391d6ccdc6d836784d8e7b44a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. Karp",
+      "S. M. Sitnik"
+    ],
+    "locator": "§2, p. 7, unnumbered conjecture in the paragraph immediately after the proof of Theorem 3. The strict lower bound is equation (23) on p. 6. The defining series is equation (1) on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Karp and Sitnik prove (23) on the conjecture’s argument interval for σ ≥ 1 in Theorem 3 and credit Luke [22] for (23) when x > 0. Their discussion of Carlson [10] in §3, equation (27) and the following paragraph, gives the conjectured lower bound for q = 1 when b > max(a, σ).",
+    "revision": "80afd33f55d52078ced74b504f493e5c60f3ede7",
+    "sha256": "3f67a29007d6332e1bd764022b48c9839675c4b60bd656b73c1c5988e6a3f683"
+  },
+  "source_digest": "3f67a29007d6332e1bd764022b48c9839675c4b60bd656b73c1c5988e6a3f683",
+  "sources": {
+    "README.md": {
+      "sha256": "3f67a29007d6332e1bd764022b48c9839675c4b60bd656b73c1c5988e6a3f683"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The real hypergeometric series from equation (1), used here for arguments in (0, 1). -/\nnoncomputable def karpSitnikHypergeometric {q : ℕ}\n    (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) : ℝ :=\n  ∑' n : ℕ,\n    ((ascPochhammer ℝ n).eval σ * (∏ i, (ascPochhammer ℝ n).eval (a i))) /\n      ((∏ i, (ascPochhammer ℝ n).eval (b i)) * (n.factorial : ℝ)) * z ^ n\n\n/-- The extension of (23) conjectured after Theorem 3 in arXiv:math/0703084v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ) (a b : Fin q → ℝ) (σ x : ℝ),\n    0 < q →\n    (∀ i, 0 < a i ∧ a i < b i) →\n    0 < σ → σ < 1 → -1 < x → x < 0 →\n    1 / Real.rpow (1 + x * (∏ i, a i / b i)) σ <\n      karpSitnikHypergeometric σ a b (-x)\n",
+    "state": "preparing",
+    "target_digest": "5eda1040c4dfe2d4ac68f853d0084eb8bed2115391d6ccdc6d836784d8e7b44a"
+  },
+  "target_id": "proposition"
+}

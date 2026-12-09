@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The antecedents exclude an empty list and equality in either inequality at any coordinate. The case q=1 is included.",
+      "clause": "parameter-order",
+      "conclusion": "The componentwise order implies positive bᵢ and a product of ratios strictly between zero and one, as required for the left side of (23).",
+      "definitions": "Fin q reindexes positions 1 through q by positions 0 through q−1. The two functions use the same index and thus preserve the pairings.",
+      "dependencies": "Mathlib provides naturals, ordered reals, Fin and the finite product over Fin q.",
+      "hypotheses": "The guard 0 < q restricts q to positive integers, and each conjunction asserts 0 < aᵢ and aᵢ < bᵢ exactly as in Theorem 3.",
+      "nonvacuity": "For any positive q, choosing every aᵢ=1 and bᵢ=2 satisfies the full list condition.",
+      "quantifiers": "The outer universal binder ranges over every natural q and every pair of real lists indexed by Fin q. The inner binder tests each paired coordinate.",
+      "scope_and_credit": "The §2 conjecture keeps the componentwise hypotheses of Theorem 3. The §5 Conjecture 1 instead uses a condition on the sum of the gaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints σ=0, σ=1, x=−1 and x=0 are excluded. At x=0 the two sides equal one, and x=−1 would give z=1 at the edge of the disk.",
+      "clause": "exponent-and-argument",
+      "conclusion": "The exponent on the real power is σ, and the argument of the hypergeometric series is −x. Both are determined by the quantified inputs.",
+      "definitions": "The symbol x is the signed variable used in (23). The hypergeometric function is evaluated at z=−x on the positive part of the disk.",
+      "dependencies": "The real order and negation from Mathlib express the interval and the change of sign in the argument.",
+      "hypotheses": "The antecedents state 0 < σ < 1 and −1 < x < 0 with four strict inequalities, as in the paragraph following Theorem 3.",
+      "nonvacuity": "Taking σ=1/2 and x=−1/2 gives an interior pair. The list a₁=1, b₁=2 with q=1 satisfies the other guards.",
+      "quantifiers": "The same universal binder ranges over every real σ and x. The four implications restrict each pair to the conjectured intervals.",
+      "scope_and_credit": "Karp and Sitnik pose the exponent range (0,1) for negative x on p. 7. Their preceding Theorem 3 covers σ≥1 on this interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the product is empty with value one. Thus the rising factorial convention agrees with the constant term of (1).",
+      "clause": "rising-factorial",
+      "conclusion": "Using this polynomial evaluation at σ, aᵢ and bᵢ gives exactly the shifted factorials of the hypergeometric coefficients.",
+      "definitions": "Evaluation of ascPochhammer ℝ n at t is the product of the n factors t+j for j=0 through n−1.",
+      "dependencies": "The frozen definition uses Mathlib ascPochhammer and polynomial evaluation over ℝ.",
+      "hypotheses": "The definition applies to the real numerator and denominator parameters. Since bᵢ>0, each factor bᵢ+j is positive.",
+      "nonvacuity": "For n=1 the rising factorial is t, so for the admissible pair a₁=1, b₁=2 the two parameter factors are 1 and 2.",
+      "quantifiers": "The formula for the rising factorial applies to each series index n, ranging from zero over the natural numbers, and to each real parameter.",
+      "scope_and_credit": "The shifted factorial is defined below (1) on p. 1 of the cited preprint. The Lean term uses its standard rising convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at n=0 equals one, and all terms at n>0 vanish at z=0. The target uses 0<z<1, inside the series domain.",
+      "clause": "hypergeometric-series",
+      "conclusion": "The Mathlib tsum at z=−x is the sum of (1) with σ as the extra numerator parameter. Ordering the denominator factors differently is immaterial over ℝ.",
+      "definitions": "The numerator is the rising factorial of σ times those of the aᵢ. The denominator multiplies the bᵢ rising factorials by n factorial, followed outside the quotient by z to the power n.",
+      "dependencies": "The definition uses Mathlib tsum, finite products, ascPochhammer, natural factorial coerced to ℝ, and natural powers of a real z.",
+      "hypotheses": "Under the antecedents the denominator factors are positive. With z=−x the modulus is below one, so the series converges by the ratio test, with limiting successive-term ratio z.",
+      "nonvacuity": "For q=1, a₁=1, b₁=2, σ=1/2 and z=1/2, the first two terms are 1 and 1/8, and the series converges.",
+      "quantifiers": "The definition takes q, two real lists, a real σ and a real z. Its sum ranges over all n : ℕ and each finite product ranges over all i : Fin q.",
+      "scope_and_credit": "Equation (1) gives the series on |z|<1. The separate analytic continuation discussed on p. 1 is unnecessary on the argument range in this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at x=0 shows why a strict upper endpoint on x matters. The admissible interval has positive base and fits the open convergence disk.",
+      "clause": "strict-lower-bound",
+      "conclusion": "The exponent applies to the entire left denominator and the comparison is strict less-than. This is the lower bound in (23) with the conjectured assumptions.",
+      "definitions": "The left side is the reciprocal of the σ power of 1+xP with P=∏ aᵢ/bᵢ. The right side is the series of (1) at −x.",
+      "dependencies": "Mathlib Real.rpow on a positive real base has the ordinary real power meaning. The comparison uses the already defined hypergeometric tsum.",
+      "hypotheses": "Each ratio belongs to (0,1), so 0<P<1 for positive q. Since −1<x<0, the real power base satisfies 1+xP>1+x>0.",
+      "nonvacuity": "At q=1, a₁=1, b₁=2, σ=1/2 and x=−1/2, the base is 3/4 and the right side is defined by the convergent series at 1/2.",
+      "quantifiers": "The strict comparison is asserted for every q, a, b, σ and x satisfying the displayed guards.",
+      "scope_and_credit": "Karp and Sitnik pose this extension on p. 7 and credit Luke for positive x. Equation (27) and its discussion credit Carlson with a partial Gauss case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49c7c31cbdde50e5ed90826630456ebcf6de7a0cd88b4e76b3ef3e7edc082e80",
+  "repository": "lean4human/L4H-20261209-171953-7616-KarpSitnikOrderedHypergeometricLowerBound",
+  "reviewer_operation": "site-review-XU9vOPpURk877vIaDxuijHG8Q12v1e2GXnIJHARthqU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target cover the whole unnumbered conjecture after Theorem 3 in the cited v2 preprint. They preserve positive q, both real parameter lists with strict componentwise order, the open intervals for σ and x, the positive real power base, the strict direction of (23) and the argument −x. The rising-factorial and hypergeometric series definitions reproduce (1) on the domain used here. The §3 result for q=1 with the additional Carlson condition is partial, and §5 identifies separate conjectures with different scopes.",
+  "source_digest": "3f67a29007d6332e1bd764022b48c9839675c4b60bd656b73c1c5988e6a3f683",
+  "target_id": "proposition"
+}
